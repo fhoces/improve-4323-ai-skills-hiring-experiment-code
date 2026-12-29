@@ -1,0 +1,20 @@
+{
+  "responses_file": {"value": "responses.csv", "options": ["any file name"], "place": "Annex G describes the dataset; its file name is not printed"},
+  "require_consent": {"value": true, "options": [true, false], "place": "Annex G, column Q53 (consent)"},
+  "incomplete": {"value": "keep_answered_tasks", "options": ["keep_answered_tasks", "complete_only"], "place": "Section 2.1 (10 to 15 tasks each); section 3.2.2 (sample sizes vary due to missing values)"},
+  "tasks_full": {"value": 15, "options": [15], "place": "Annex E (15 comparison tasks); used only by incomplete = complete_only"},
+  "figA5_sample": {"value": "no_disadvantage_pairs", "options": ["no_disadvantage_pairs", "all_pairs"], "place": "Figure A5 caption (sample not stated); section 3.2.1 (0.5 baseline for pairs without disadvantage)"},
+  "country_model": {"value": "separate", "options": ["separate", "pooled_interaction"], "place": "Figure A5 caption (model not printed)"},
+  "prediction": {"value": "average", "options": ["average", "at_reference", "at_means"], "place": "Figures 2, 3, A5 ('predicted probabilities', method not printed)"},
+  "controls_pooled": {"value": "role_contract_countercert", "options": ["role_contract_countercert", "contract_countercert"], "place": "Section 3.1, Model 1 formula and its list of controls"},
+  "include_A20": {"value": true, "options": [true, false], "place": "Annex A lists A20; section 2.2 counts 38 cases A1-A19, B1-B19"},
+  "counter_cert_rule": {"value": "B_with_disadvantage_and_AI", "options": ["B_with_disadvantage_and_AI", "B_any"], "place": "Section 2.2 and Annex A (B6-B9, B11-B14, B16-B19)"},
+  "cluster_id": {"value": "Q118", "options": ["Q118", "row"], "place": "Section 3.1 (clustered at the respondent level); Annex G (Q118 Prolific id)"},
+  "cluster_se": {"value": true, "options": [true, false], "place": "Section 3.1 (standard errors clustered at the respondent level)"},
+  "other_countries": {"value": "keep_in_pooled", "options": ["keep_in_pooled", "drop"], "place": "Section 2.1 (counts for the United Kingdom and the United States only); Table D.1 (Germany and a row of recruiters with no answer on country); Figure A5 caption (Germany)"},
+  "country_labels": {"value": {"United States": ["United States of America", "United States"], "United Kingdom": ["United Kingdom of Great Britain and Northern Ireland", "United Kingdom"], "Germany": ["Germany"]}, "options": ["the strings of the authors' file"], "place": "Annex G, column A5 (list of 190 countries; strings not printed)"},
+  "ai_levels": {"value": ["None", "Self", "LinkedIn", "University", "Company"], "options": ["as in Annex G"], "place": "Annex G, _Treatment_Type; reference None (section 3.1)"},
+  "reference_ai": {"value": "None", "options": ["None"], "place": "Section 3.1 (No AI Skill as reference)"},
+  "roles": {"value": {"SE": "Software Engineer", "GD": "Graphic Designer", "OA": "Office Assistant"}, "options": ["as in Annex G"], "place": "Annex G, [ROLE]; Table 1 order SE, GD, OA (section 3.1)"},
+  "reference_role": {"value": "GD", "options": ["GD"], "place": "Section 3.1 (Graphic Designer as reference)"}
+}

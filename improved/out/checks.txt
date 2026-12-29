@@ -1,0 +1,49 @@
+PASS	respondents with consent and an answer	1957 vs 1957
+PASS	answered tasks	28155 vs 28155
+PASS	two rows per answered task	56310 rows
+PASS	exactly one chosen per task	0 tasks off
+PASS	counts by ai	{'Company': 5652, 'LinkedIn': 5740, 'None': 33320, 'Self': 5877, 'University': 5721} vs {'Company': 5652, 'LinkedIn': 5740, 'None': 33320, 'Self': 5877, 'University': 5721}
+PASS	counts by own_dis	{'age': 7190, 'education': 7239, 'gender': 7243, 'none': 34638} vs {'age': 7190, 'education': 7239, 'gender': 7243, 'none': 34638}
+PASS	counts by pair_type	{'age': 14380, 'education': 14478, 'gender': 14486, 'none': 12966} vs {'age': 14380, 'education': 14478, 'gender': 14486, 'none': 12966}
+PASS	counter-certificate rows	8555 vs 8555
+PASS	A5 United States: close to the raw share chosen (0.01)	0.6731 vs 0.6731
+PASS	A5 United States: same as the refit on the truth file	0.673070 vs 0.673070
+PASS	A5 United States: clustered SE as the sandwich typed here	0.010763 vs 0.010763
+PASS	A5 United States: clustering matters in the made-up data (ratio above 1.1)	clustered 0.01076, ordinary 0.00918
+PASS	A5 United Kingdom: close to the raw share chosen (0.01)	0.5910 vs 0.5910
+PASS	A5 United Kingdom: same as the refit on the truth file	0.591011 vs 0.591011
+PASS	A5 United Kingdom: clustered SE as the sandwich typed here	0.012569 vs 0.012569
+PASS	A5 Germany: close to the raw share chosen (0.01)	0.6368 vs 0.6368
+PASS	A5 Germany: same as the refit on the truth file	0.636846 vs 0.636846
+PASS	A5 Germany: clustered SE as the sandwich typed here	0.025416 vs 0.025416
+PASS	Fig 2 Self: close to the raw share chosen (0.015)	0.6847 vs 0.6846
+PASS	Fig 2 Self: same as the refit	0.684652 vs 0.684652
+PASS	Fig 2 LinkedIn: close to the raw share chosen (0.015)	0.5917 vs 0.5917
+PASS	Fig 2 LinkedIn: same as the refit	0.591717 vs 0.591717
+PASS	Fig 2 University: close to the raw share chosen (0.015)	0.7170 vs 0.7169
+PASS	Fig 2 University: same as the refit	0.716958 vs 0.716958
+PASS	Fig 2 Company: close to the raw share chosen (0.015)	0.5419 vs 0.5419
+PASS	Fig 2 Company: same as the refit	0.541882 vs 0.541882
+PASS	Table 1 model 1 (age, SE): coefficients as the refit	max gap 4.77e-07
+PASS	Table 1 model 1: clustered SE as the sandwich	max ratio gap 1.29e-06
+PASS	Table 1 model 1: own disadvantage as the refit	-1.325294 vs -1.325294
+PASS	Table 1 model 2 (age, GD): coefficients as the refit	max gap 2.72e-07
+PASS	Table 1 model 2: clustered SE as the sandwich	max ratio gap 2.80e-06
+PASS	Table 1 model 2: own disadvantage as the refit	-2.021828 vs -2.021828
+PASS	Table 1 model 3 (age, OA): coefficients as the refit	max gap 4.39e-07
+PASS	Table 1 model 3: clustered SE as the sandwich	max ratio gap 2.89e-06
+PASS	Table 1 model 3: own disadvantage as the refit	-1.416693 vs -1.416693
+PASS	Table 1 model 4 (education, SE): coefficients as the refit	max gap 4.24e-07
+PASS	Table 1 model 4: clustered SE as the sandwich	max ratio gap 1.68e-06
+PASS	Table 1 model 4: own disadvantage as the refit	-0.087712 vs -0.087712
+PASS	Table 1 model 5 (education, GD): coefficients as the refit	max gap 2.72e-07
+PASS	Table 1 model 5: clustered SE as the sandwich	max ratio gap 2.04e-06
+PASS	Table 1 model 5: own disadvantage as the refit	-0.733912 vs -0.733912
+PASS	Table 1 model 6 (education, OA): coefficients as the refit	max gap 4.04e-07
+PASS	Table 1 model 6: clustered SE as the sandwich	max ratio gap 2.11e-06
+PASS	Table 1 model 6: own disadvantage as the refit	-0.488749 vs -0.488749
+PASS	switch incomplete = complete_only keeps only respondents with 15 answers	1564 vs 1564
+PASS	prediction averaged over the rows with AI set to 1 (toy design)	0.696421 vs 0.696421
+PASS	every switch names its place in the paper	18 switches
+PASS	no printed number of the paper in code/ or the generator	[]
+48 of 48 passed

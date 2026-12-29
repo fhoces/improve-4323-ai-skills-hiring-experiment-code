@@ -1,0 +1,8 @@
+__pycache__/
+*.pdf
+*.zip
+improved/test/fake/
+improved/inputs/*.csv
+improved/out/long.csv
+improved/out/figure*.csv
+improved/out/table1.csv

@@ -1,0 +1,10 @@
+CAUGHT	P1 one row per task (only the treated candidate kept)	12 of 48 passed
+CAUGHT	P2 each candidate row counted twice	40 of 48 passed
+CAUGHT	P3 wrong reference category (Self instead of None, in the settings)	28 of 36 passed
+CAUGHT	P4 probability averaged over the wrong rows (fitted values, AI as observed)	30 of 48 passed
+CAUGHT	P5 Figure A5 from all pairs	39 of 48 passed
+CAUGHT	P6 clustering missing	39 of 48 passed
+CAUGHT	P7 own age disadvantage read from the wrong candidate	45 of 48 passed
+CAUGHT	P8 answers without consent kept	13 of 48 passed
+CAUGHT	P9 treated candidate taken as always Candidate B (wrong merge of the treatment column)	13 of 48 passed
+CAUGHT	P10 respondents of other countries counted as the United States (wrong country mapping)	46 of 48 passed

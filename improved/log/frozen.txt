@@ -1,0 +1,92 @@
+FROZEN NOTE, study 4323: "AI Skills Improve Job Prospects: Causal Evidence from a Hiring Experiment" (Stephany, Teutloff, Leone), arXiv 2601.13286 version 2, March 2026.
+Clock (from `date`): Tue Dec 29 12:12:27 PST 2026
+
+ROUTE
+Approach: code of ours from the paper; the recruiters' answers and the authors' Python scripts are not published (search below).
+Code of ours, written from the paper, from the wide answer file the paper's codebook describes (Annex G) to the logistic regressions and
+predicted probabilities, tested on made-up files only. Expected level: 4, mark "our code, never run on the authors' data".
+
+SEARCH FOR MATERIALS PUBLISHED SINCE THE SCORE (29 December 2026, 8 requests)
+DataCite (title, authors, DOI): no candidate. GitHub repositories ("AI skills hiring experiment", "Stephany Teutloff"): none.
+GitHub code "CV combinations": unrelated hits only. arXiv API: still version 2 of 4 March 2026, no journal reference, no link.
+Zenodo title query: one unrelated record. OpenAlex: one work, an SSRN copy (doi 10.2139/ssrn.6097566; SSRN is never opened).
+Oxford Internet Institute "Hire AI" project page: links the arXiv paper only.
+For the browser: OSF search by title (refuses this network); Harvard Dataverse search by title (down until about 4 January).
+
+MAIN NUMBER AND ITS PLACE
+Figure A5 (page 55): predicted probability that a candidate with any AI skill (all AI skill levels combined) is invited, United States,
+from a logistic regression; read by eye at about 0.61 (dot just above 0.6), against the even chance of 0.5. Read off a figure, no
+printed digits. The pooled counterpart is Figure 2 (page 10, by AI skill type; text prints 0.61 university, 0.62 company).
+Match rule (would apply only to a run on the authors' data, which is not possible here): band alone. "A target read off a figure, with no
+printed digits: the 4 percent band alone decides; no rounding test" (the project lead, 29 December 2026). Within 4 percent in levels and
+the same direction.
+Side outputs built with the same functions: Figure 2 (pooled, by type), Figure 3 (by role, by type), Table 1 (six candidate-level
+models, coefficients against No AI skill), Figure A5 for the United Kingdom and Germany. Not built: Table 2 (pair-level models with
+recruiter traits), Figures 5 and A1 to A4, the sentiment analysis of Annex C (a language-model step).
+
+INPUTS
+One wide file of answers, one row per respondent, columns as in Annex G: Q53 consent, A1 age, A2 gender, A5 country, Q118 Prolific id,
+A8_1 AI use, and per [ROLE]_[CONTRACT]_[TASK_ID] nine columns: the choice ("Candidate A" / "Candidate B", blank when not shown or not
+answered), _Treated_Candidate, _Treatment_Type (None, Self, LinkedIn, University, Company), _CandidateA_Age, _CandidateB_Age (Young, Old),
+_CandidateA_Gender, _CandidateB_Gender (Male, Female), _CandidateA_Education, _CandidateB_Education (Higher Education, Lower Education).
+The file is private to the authors. Nothing else is read. Here: made-up files only, from our own generator (test/make_fake.py), whose
+settings are our own and copy no printed count, share, probability or coefficient of the paper.
+
+STEPS (enough to compute the same numbers without our code)
+1. Keep respondents with consent "I consent" (switch require_consent).
+2. Reshape wide to long: for each respondent and each task column with an answer, two rows, one per candidate (A and B), chosen = 1 for
+   the candidate named in the answer, 0 for the other (Annex E: one row per candidate evaluation).
+3. Candidate attributes from the task's columns: AI type = _Treatment_Type for the candidate named in _Treated_Candidate, None for the other.
+   Own disadvantage of a candidate: Old when the partner is Young; Lower Education when the partner has Higher Education; Female when the
+   partner is Male. Pair type: age, education, gender, or none (no difference). Counter-certificate: on the partner of the treated
+   candidate when the task id starts with B, the AI type is not None and the pair has a disadvantage (Annex A, B6-B9, B11-B14, B16-B19;
+   section 2.2). Role and contract from the column name. Country from A5.
+4. Models: logit(P(chosen)) on AI type (reference None), with controls. Clustered standard errors by respondent (section 3.1).
+   Figure 2: pairs with no disadvantage, all roles, AI type categorical, controls role (Graphic Designer reference), contract, counter-cert.
+   Figure 3: same, one model per role, no role control.
+   Figure A5: pairs with no disadvantage, one model per country, AI any (binary), controls role, contract, counter-cert.
+   Table 1: age pairs (models 1-3, one per role: Software Engineer, Graphic Designer, Office Assistant) and education pairs (models 4-6),
+   AI type categorical, controls own disadvantage, contract, counter-cert.
+5. Predicted probability of a level: set the AI variable to that level on every row of the estimation sample, keep the observed controls,
+   average the predicted probabilities. 95 percent interval by the delta method with the clustered covariance.
+
+CHOICES THE PAPER LEAVES OPEN (each a named switch in code/settings.json, default first)
+- incomplete = keep_answered_tasks | complete_only. Default: keep every answered task. Reason: section 2.1 says each participant completed
+  10 to 15 tasks, and section 3.2.2 says sample sizes vary due to missing values, so respondents with fewer answers stay in.
+- figA5_sample = no_disadvantage_pairs | all_pairs. Default: pairs without a disadvantage. Reason: Figure A5 uses the 0.5 line, which
+  section 3.2.1 gives as the baseline for comparisons without disadvantaged candidates, as in Figure 2. The caption does not say.
+- country_model = separate | pooled_interaction. Default: one model per country. Reason: the caption speaks of a country-level comparison
+  and Germany is described by its own sample size; neither form is printed.
+- prediction = average | at_reference | at_means. Default: average over the estimation sample. Reason: none printed; it is the common
+  default of the usual tools for "predicted probabilities" with controls. The alternatives are reported as diagnostics only.
+- controls_pooled = role_contract_countercert | contract_countercert. Default with role: the formula of section 3.1 indexes role and names
+  Graphic Designer as its reference.
+- include_A20 = yes | no. Default yes when present: Annex A lists A20 (no AI, no disadvantage) though section 2.2 counts 38 cases.
+- counter_cert_rule = B_with_disadvantage_and_AI | B_any. Default from Annex A, as in step 3.
+- cluster_id = Q118 | row. Default the Prolific id (Annex G), the row number when blank.
+- other_countries = keep_in_pooled | drop. Default keep: the total of 1,725 includes them (921 United Kingdom, 729 United States and 57
+  Germany sum to 1,707).
+- country labels: United States = "United States of America" or "United States"; United Kingdom = "United Kingdom of Great Britain and
+  Northern Ireland" or "United Kingdom"; Germany = "Germany". The authors' strings are not printed.
+
+TESTS THAT MUST FAIL (planted errors, run before the check, each on a copy of code/)
+P1 one row per task (only the treated candidate kept) instead of one row per candidate.
+P2 each candidate row counted twice (duplicated long rows).
+P3 wrong reference category (Self instead of None) in Table 1 models.
+P4 predicted probability averaged over the wrong rows (mean of fitted values over all rows, AI as observed).
+P5 Figure A5 sample from all pairs instead of pairs without disadvantage.
+P6 clustering missing (ordinary standard errors).
+P7 own disadvantage read from the wrong candidate (A and B attributes swapped).
+P8 answers of respondents without consent kept.
+Checks on made-up data compare with numbers the test computes from the generator's own long truth file, written before the wide file:
+row counts, chosen shares among AI candidates in pairs without disadvantage (by country, by type), Table 1 coefficients against a model
+fitted in the test from the truth file with its own formula, and clustered standard errors against a sandwich written in numpy in the test.
+
+WHAT I HAD SEEN OF THE RESULT
+The paper's Figure 2, Figure A5 and their text; no result of ours. No run on real data is possible.
+
+ADDED Tue Dec 29 12:20:11 PST 2026 (after the first test runs, before any check): two more planted errors were added, P9 treated candidate taken as always Candidate B (wrong merge of the treatment column) and P10 respondents of other countries counted as the United States. P1 is planted as keeping only the candidate shown as B (one row per task); P3 is planted through the settings (reference Self). The made-up spread across recruiters was raised so that clustering visibly matters in the made-up files. No real data were seen; nothing above was changed.
+
+ADDED BY THE SECOND CHECK, Tue Dec 29 12:36:38 PST 2026: the 17 recruiters outside the three countries are, by Table D.1 of the paper, recruiters with no answer on country (Table D.1 gives Germany 58; the Figure A5 caption gives 57). The default keep_in_pooled is unchanged; only the wording of its reason was wrong. Nothing above was changed.
+
+[Public copy, 29 December 2026: "Route 3 of the round note of 28 December 2026" in line 5 was replaced by an approach line (an internal name).]

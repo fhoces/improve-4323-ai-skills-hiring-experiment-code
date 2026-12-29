@@ -1,0 +1,4 @@
+file	public address	date	sha256	note
+responses.csv (the recruiters' answers, wide, Annex G)	not public	2026-12-29		private to the authors; no address in the paper; not obtained
+the paper, arXiv version 2 (read, not used at run time)	https://arxiv.org/abs/2601.13286v2	2026-12-23	b1f536b10efc217b56fa173fe59f3edc1391b660511af644b01195c4d23ee157	copy saved by the census project
+made-up responses.csv	made by test/make_fake.py (seed 7, 2000 rows)	2026-12-29	bd52b7380029f41dfb1d00420d3bb34999d59303950841d18ffd1f3e516c7a1b	our own; not data

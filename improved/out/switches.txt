@@ -1,0 +1,11 @@
+Each switch option other than the default, run on the made-up files (only that it runs; values on made-up files mean nothing).
+RUNS	prediction = at_reference	
+RUNS	prediction = at_means	
+RUNS	country_model = pooled_interaction	
+RUNS	figA5_sample = all_pairs	
+RUNS	controls_pooled = contract_countercert	
+RUNS	include_A20 = False	
+RUNS	counter_cert_rule = B_any	
+RUNS	cluster_id = row	
+RUNS	other_countries = drop	
+RUNS	incomplete = complete_only	

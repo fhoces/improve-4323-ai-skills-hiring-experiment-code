@@ -5,8 +5,8 @@
 | Study | AI Skills Improve Job Prospects: Causal Evidence from a Hiring Experiment |
 | Authors | Fabian Stephany, Ole Teutloff and Angelo Leone, 2026 |
 | Version used | arXiv version 2, March 2026, https://arxiv.org/abs/2601.13286v2 |
-| Census score before | 3 of 7: method described in detail (the authors' own hiring experiment with 1,725 recruiters, its treatments, codebook and logistic regression stated); no data or code published |
-| Census score after | 4 of 7: code written from the paper, from the recruiters' answer file it describes to the logistic regressions and predicted probabilities, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (the authors' own hiring experiment with 1,725 recruiters, its treatments, codebook and logistic regression stated); no data or code published |
+| Census score after | 3 of 6: code written from the paper, from the recruiters' answer file it describes to the logistic regressions and predicted probabilities, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.52 dollars at API list prices: 3.01 for the searches, the code and its checks and 2.51 for the second check and this repository |
